@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Grid Messenger - Grid Hub</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        sky: {
+                            500: '#0EA5E9',
+                            600: '#0284C7',
+                        },
+                        "primary": "#0F172A",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#101c22", // Keeping from original prompt, but design system specifies Slate 50
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for a cleaner utility look */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        
+        /* Grid specific utilities */
+        .grid-cell-aspect {
+            aspect-ratio: 1 / 1.2;
+        }
+        
+        /* Hide scrollbar for x-overflow but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-50 text-slate-700 font-body antialiased h-screen overflow-hidden flex flex-col selection:bg-sky-500 selection:text-white">
+<!-- Screen Container -->
+<div class="flex-1 flex flex-col w-full max-w-md mx-auto h-full bg-slate-50 relative border-x border-slate-200 shadow-2xl">
+<!-- 01. Top Navigation Bar -->
+<header class="h-14 min-h-[56px] px-4 flex items-center justify-between border-b border-slate-200 bg-slate-50 z-20">
+<!-- Calendar Name Dropdown -->
+<button class="flex items-center gap-2 text-slate-900 group focus:outline-none">
+<span class="font-display font-bold text-lg tracking-tight">The Millers</span>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-900 transition-colors text-[20px]">expand_more</span>
+</button>
+<!-- Right Actions -->
+<div class="flex items-center gap-1">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200 text-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200 text-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">perm_media</span>
+</button>
+</div>
+</header>
+<!-- 02. Sticky Month Navigation -->
+<div class="sticky top-0 z-10 bg-slate-50 border-b border-slate-200">
+<div class="flex items-center justify-between px-4 h-11">
+<h2 class="font-display font-bold text-xl tracking-tight text-slate-900">September 2023</h2>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-600">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-200 text-slate-600">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Days of Week Header -->
+<div class="grid grid-cols-7 border-t border-slate-200">
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Mon</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Tue</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Wed</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Thu</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Fri</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Sat</div>
+<div class="h-8 flex items-center justify-center text-[10px] font-mono font-medium text-slate-400 uppercase tracking-wider border-r border-slate-200 last:border-r-0">Sun</div>
+</div>
+</div>
+<!-- 03. Scrollable Grid Area -->
+<div class="flex-1 overflow-y-auto bg-slate-200"> <!-- bg-slate-200 creates the grid lines via gap -->
+<div class="grid grid-cols-7 gap-px border-b border-slate-200">
+<!-- PREVIOUS MONTH DAYS (Faded) -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between opacity-50 group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400">28</span>
+</div>
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between opacity-50 group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400">29</span>
+</div>
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between opacity-50 group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400">30</span>
+</div>
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between opacity-50 group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400">31</span>
+</div>
+<!-- CURRENT MONTH DAYS -->
+<!-- Day 1 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">01</span>
+</div>
+<!-- Day 2: Activity (File) -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">02</span>
+<div class="flex justify-end items-end gap-0.5">
+<span class="material-symbols-outlined text-slate-700 text-[14px]">description</span>
+</div>
+</div>
+<!-- Day 3 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">03</span>
+</div>
+<!-- Day 4: Event Strip + Photo -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-emerald-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">04</span>
+<div class="flex justify-end items-end gap-0.5">
+<img alt="Shoe" class="w-4 h-4 object-cover border border-slate-200" data-alt="Red Nike shoe on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAee3wdTc91e7mTWohKwVGgnfFrlRyo5jIGjNxAqpcXSJwVvRhSmFvj0yTjGiwXz_iYYg3f13H04S04DtAQak4Sr7rW6vyRAwUlMLrN1Ym97UODPoZdlNLbeXIDssXxDroJNkVdfhv5WLjskr_5aRqL_0N3mCbjah0kA3o00rvX7Ee6QWpxwLzZ0ZGNh_qZSX12lgojKsPKfnC6v5keeZtrtqnVRnSnDcjfsN9UGCS4HFqoJHOKGQvoEKVisJiYrafC_Y-xhXOlrlMj"/>
+</div>
+</div>
+<!-- Day 5 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">05</span>
+</div>
+<!-- Day 6: Message Dot -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">06</span>
+<div class="flex justify-end items-end gap-0.5 p-0.5">
+<div class="w-1.5 h-1.5 rounded-full bg-sky-500"></div>
+</div>
+</div>
+<!-- Day 7 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">07</span>
+</div>
+<!-- Day 8: File + Msg -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">08</span>
+<div class="flex justify-end items-center gap-0.5">
+<span class="material-symbols-outlined text-slate-700 text-[14px]">description</span>
+<div class="w-1.5 h-1.5 rounded-full bg-sky-500"></div>
+</div>
+</div>
+<!-- Day 9 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">09</span>
+</div>
+<!-- Day 10 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">10</span>
+</div>
+<!-- Day 11: Event Strip -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-purple-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">11</span>
+</div>
+<!-- Day 12: Photo -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">12</span>
+<div class="flex justify-end items-end gap-0.5">
+<img alt="Portrait" class="w-4 h-4 object-cover border border-slate-200" data-alt="Abstract portrait of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzyIlJx9jZ1PtVH1odPCp1b7lVfQOQBs824ikeyP6KmaBsZrBphaBaZ47N1KRIe9f-xdnS_q2O0nOemQI1lsY5BiqY6-KnrR3dmIFsKOoxEgsyCVqVCfs6jOiCAtOAYo4bf5fhe_wu_9b5SDbAG-zBWwR5MNK0qgcREpks_5G9l_P0Zfb4MPDtBVBWFZi_KxrGFSULb4r-piGts8FZmwjpbQn2BZF5K4Zf8Dts-peuuqBG83zTno4wQKzTUAGJNF7wbm-KFTHelazu"/>
+</div>
+</div>
+<!-- Day 13 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">13</span>
+</div>
+<!-- Day 14 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">14</span>
+</div>
+<!-- Day 15: Big Activity Cluster -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-orange-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">15</span>
+<div class="flex flex-wrap justify-end items-end content-end gap-0.5 h-full w-full">
+<span class="material-symbols-outlined text-slate-700 text-[14px]">description</span>
+<img alt="Art" class="w-4 h-4 object-cover border border-slate-200" data-alt="Abstract paint texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv122X_lE_Y2yN-QZkEMAZjPBscR3pwIDxgQnK4vFpQ2iesmebufbM8kBxQ4kzIIDf0-Kc_jG3rLqjTgulmL4KogxRRZTxryh9fgRVpORSgSIGNmIx4KaT2nblfKiazMM-Jt1iLzEHm6KYN-4pAF_lMlqhqrt3DcvsvG6gAiFlk-iVaJJcBoXEO7MT7EHdBhOK5C4tgOsazq__Gw54vzqITFoIi6ATBm_axcbTdZJk_kN2sWdGoMMN-vaQpPCHjfWQ8hIN0RbSoWd9"/>
+<div class="w-1.5 h-1.5 rounded-full bg-sky-500 mb-0.5"></div>
+</div>
+</div>
+<!-- Day 16 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">16</span>
+</div>
+<!-- Day 17 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">17</span>
+</div>
+<!-- Day 18 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">18</span>
+</div>
+<!-- Day 19 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">19</span>
+</div>
+<!-- Day 20: Event Strip -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer opacity-90">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-sky-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">20</span>
+</div>
+<!-- Day 21: TODAY -->
+<div class="bg-sky-500 grid-cell-aspect relative p-1 flex flex-col justify-between cursor-pointer shadow-inner">
+<span class="font-mono text-[10px] text-white font-bold">21</span>
+<div class="flex justify-end items-end gap-0.5">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- Day 22 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">22</span>
+</div>
+<!-- Day 23 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">23</span>
+</div>
+<!-- Day 24: Future Event -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-rose-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">24</span>
+</div>
+<!-- Day 25 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">25</span>
+</div>
+<!-- Day 26 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">26</span>
+</div>
+<!-- Day 27 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">27</span>
+</div>
+<!-- Day 28: Future Event -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-indigo-500"></div>
+<span class="font-mono text-[10px] text-slate-400 ml-1 group-hover:text-slate-900">28</span>
+</div>
+<!-- Day 29 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">29</span>
+</div>
+<!-- Day 30 -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400 group-hover:text-slate-900">30</span>
+</div>
+<!-- NEXT MONTH PREVIEW (Oct 1) -->
+<div class="bg-slate-50 grid-cell-aspect relative p-1 flex flex-col justify-between opacity-50 group hover:bg-slate-100 transition-colors cursor-pointer">
+<span class="font-mono text-[10px] text-slate-400">01</span>
+</div>
+</div>
+<!-- Bottom spacing for scroll -->
+<div class="h-20 bg-slate-50"></div>
+</div>
+<!-- 04. Bottom Floating Action (Optional but implied for utility) -->
+<div class="absolute bottom-6 right-6 z-30">
+<button class="w-14 h-14 bg-slate-900 rounded-full shadow-lg shadow-slate-900/20 flex items-center justify-center text-white hover:bg-slate-800 hover:scale-105 transition-all active:scale-95">
+<span class="material-symbols-outlined text-[24px]">add</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Component Reuse) -->
+<div class="bg-slate-50 border-t border-slate-200 px-6 py-2 pb-6 flex justify-between items-center z-20">
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-sky-500 text-[26px]">grid_view</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 text-[26px] group-hover:text-slate-700 transition-colors">chat_bubble</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 text-[26px] group-hover:text-slate-700 transition-colors">notifications</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-slate-400 text-[26px] group-hover:text-slate-700 transition-colors">person</span>
+</button>
+</div>
+</div>
+</body></html>

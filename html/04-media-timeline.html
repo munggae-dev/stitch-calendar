@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Grid Messenger - Media Timeline</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F172A", // Slate 900 per spec
+                        "primary-accent": "#0da2e7", // Keeping the requested primary for accents
+                        "background-light": "#F8FAFC", // Slate 50 per spec
+                        "background-dark": "#101c22",
+                        "surface": "#FFFFFF",
+                        "slate-muted": "#94A3B8", // Slate 400
+                        "slate-text": "#334155", // Slate 700
+                        "slate-border": "#E2E8F0", // Slate 200
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0px", // Sharp aesthetic
+                        "lg": "12px", // Specific cards
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Hide scrollbar for clean UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Sticky header backdrop blur */
+        .sticky-header {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-text antialiased min-h-screen flex flex-col font-body">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-border bg-background-light/95 dark:bg-background-dark/95 sticky-header">
+<div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button class="p-2 -ml-2 hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors text-primary dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-display font-bold text-lg text-primary dark:text-white tracking-tight">Media Timeline</h1>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-primary dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="p-2 text-primary dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+</div>
+</div>
+<!-- Segmented Control Tabs -->
+<div class="max-w-7xl mx-auto px-4 pb-3">
+<div class="flex w-full bg-slate-200/50 dark:bg-slate-800/50 p-1 rounded-lg">
+<button class="flex-1 py-1.5 px-3 rounded text-sm font-medium bg-white dark:bg-slate-700 text-primary dark:text-white shadow-sm transition-all duration-200">
+                    Photos
+                </button>
+<button class="flex-1 py-1.5 px-3 rounded text-sm font-medium text-slate-muted hover:text-slate-text dark:hover:text-slate-200 transition-all duration-200">
+                    Files
+                </button>
+<button class="flex-1 py-1.5 px-3 rounded text-sm font-medium text-slate-muted hover:text-slate-text dark:hover:text-slate-200 transition-all duration-200">
+                    Links
+                </button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 w-full max-w-7xl mx-auto">
+<!-- Month Section: September 2023 -->
+<div class="relative">
+<div class="sticky top-[108px] z-40 bg-background-light/95 dark:bg-background-dark/95 border-b border-slate-border py-2 px-4 flex justify-between items-center sticky-header">
+<h2 class="font-display font-semibold text-primary dark:text-white">September 2023</h2>
+<span class="font-mono text-xs text-slate-muted">12 Items</span>
+</div>
+<!-- Photos Grid -->
+<div class="grid grid-cols-3 md:grid-cols-7 gap-px bg-slate-border">
+<!-- Item 1 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Family vacation mountain landscape hiking view" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3jsPW7yNaT8shMfPADLLxF2kc4Sy_NMRsHBMaPdHEFkdtkfWnyitpB5XlGy3rvRSeoM3mEkojy5Ye91wyQ5OonbCt2tRLkKh7vwjADCpHQ9qupAhLdBYCaEQkvyubpTz3BGXCvrGe0ahoPTB9lppipDDjYthcdB7dYc1y8Yho11z1XS8GsRiL7YWYfqbmFdAf5EF0xZcfFY60zoLH2erJ9fCY6LGXVnb0Uxr49V8PGO03KdScGiNrPFzxfSkidU8HxxkCjQx9b3Ng"/>
+</div>
+<!-- Item 2 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Close up of gardening tools and plants" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvV5tsNCKkL7QUsfwCcX2JcjziCvCicuBg4QPTzRr2bl3kt_eDhluFT5diDnlpb1pocPLsUvU4JXPPM2gXUlU-ODbNY72w1mWu5agE8i8kjLE1ODvtMVWj60Gyp6meMJEHO80WI5_OxrQ2HJI4h_9brzAJuQ_mA2J-mKr4gcz33roQJr3A3Dwa-bEnTbXMEmWOyeDv52NAp0QzcBcn1RPccj9FijCv-IwMrmvbzvg84siBvUN7RezmMYB1JeKvbqja-b2f1DmHj71B"/>
+<div class="absolute top-1 right-1 bg-black/50 rounded px-1.5 py-0.5">
+<span class="font-mono text-[10px] text-white">IMG_204</span>
+</div>
+</div>
+<!-- Item 3: Video -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Blurry motion shot of kids running in park" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5kn5Br8DouLArnGZe51ptGnfwczRc-3-spWOzBcDEmHCpi4fuwjbFOnovZBb81juJjy9zFEoHT-OE_2AjnVdnA_g9C5LyimTqEB4BXQHwNc-7JFcztDcegj8ENTxPzOohn9Vb3-Ngd4NpVFIrRK2IjXr1fEkktI5PgiJ3s0Dtrpbvy2Gvg8NrSn8XCFXV6mC9B6bg9pmndcLDKN3ghEubxoVbDX483JiAPHNrO312O6AgMyXQ2lVJZ_v61Q0efqTaVxpoRAZhjidn"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors">
+<span class="material-symbols-outlined text-white drop-shadow-md text-3xl">play_circle</span>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 rounded px-1 py-0.5">
+<span class="font-mono text-[10px] text-white">0:14</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Architectural blueprint detail on table" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZoOQZkDmyUg7s9L80ouEBiIuiQ2K5ERBN0XmdZBjJ-oOJf1l34pUB3BxPd9I4jwWiNYf0HXH69JdUFNxYKTcpmJ5Wzaov4lqLZyzA-xt-rt4yfvswizvOfOmDFb657BFCah2i9dm-Ia3BZ80tO9DngOXaQoQ322kxOhVRCOKzeYTuyvaalvtCkzd4gBO74gppj5_NJvQM7-25jybzGmOpaG7UFGVEmFCT5VNrXYgXp_R78-3DsyakRxlGxUoDjMkx6tD4fhQxwKSM"/>
+</div>
+<!-- Item 5 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Group of friends laughing at dinner table" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl4Ff6esArECIbST20vTU98Wfz2pWEPN7GBEFUhC24pVZhDPiYpOQZGaYk8WqKd2ppdfF8CozBgDrBScIiSVF7zx18TQCgAoc0MYd_OzlE2_egSb9O5rTpXOLICrlUX7jkppKOVCftzn4vYj_LJk4PoEbd88zlitIeyHra5-aI86aI76mpbPVtEU5GGh6d-twX0_Co_ybuFW908XEgmLdCPwaTwCzx4UrpQK3Grdj9vHzF8PaH1kBVBk3ENgtT0Kqk7ED6W-YeI_fX"/>
+</div>
+<!-- Item 6 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Scenic view of autumn forest trees" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPM28uuMZtIJ8HiDdOpZY1n3KQmfcTBWvK1Nm5waCnL-TCnn4uy8h5s6z2NzZc_UXwF5GKyqzqWi6UiRTbpeWqhWy5sOvi58RBlzUHtS0Xi4gcPgKT2tgowfbZSSG28bjyhCYLa0sZWqQXEzqJt-vnqKbxvvhBtkY0l_nju4iZkfkHg0-pn53lj6a0uI7UiGGv0NdrbktCvAFGL3-PKMIH_HxKwKnisQN0435dtxvXnKrkJiuw8K90FWqiOS3-AlF6ukcp4yK_hd6y"/>
+</div>
+<!-- Item 7 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Modern minimalist interior living room" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT2uk0Yj6l_anIhxVP6EYJvVnNqa4DEG_JU0dhmGTa_QDZcKJbunhIfOr6zAfyrBdFQSbKnXrZ2jBJpW-ZX39dn45n3NaXl0EFyCPDyiOYx-5I8VPXqN2Zv08GieOHndSH-98rBQlZ_ttBCgZsQQMYXy89z9_Vbkk18h5gzcZLSG3UsPol6hfy_UoZu3Wl0q5fVSPeFU01UzbitrXd-aLEQcZHACVx5mSGC3sW-wQB3n-U5fe_1pcyUkHR6lW7EkIbsV0WNspJYb18"/>
+</div>
+<!-- Item 8 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Cinque Terre Italy coastal village colorful houses" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-location="Cinque Terre" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFK4fqKsoONXOgN8p1_GQp7L13c_NWJB5hcF4kfiK2XETlNMXboHPfoGpu69GucGQz3X96FlEC0Z94EgES8UUNb77tWtLXlKsEGYelmn_7y4N6FFVybRhne8fzEC1KyP7zCG2Y50_j5srqC7pAcX3m05X1nUJgLu8KSj2BIQn-FIF2F5UuoHGjsBJ3hxgDFbOCIcGdWNj4mSy7XiRZgtrLslD3aIx01x1nE7V8ljMblFdgiGbnw24ZViWSjuThOhcyfRGdDCFeGkU0"/>
+</div>
+<!-- Item 9 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Person holding a cup of coffee on beach" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMJmFAHoWwNUAsfrbv2Ty6vTI45nhzb6hA7cjUjPSf3veK44feP_epPl-yf-cvuCzC2BmH3qivguGincJZw4mL8PyVsMzNP8cikEUYhRGumFtpO2fxXvDvlwmRZ231ywe8T-JTSEX5Hhb2s7DWl7WLSNNtMhPIkpI9uORokzNIlHkniok-ceGaiPm633GrcLU5ElLIwQTN4qLds9PVlJ39NAPwIptIefPLwvk5TsPYfEnaaLga4rsBNM_SNbtUuqxD995f9Tcrt0ux"/>
+</div>
+</div>
+</div>
+<!-- Month Section: August 2023 -->
+<div class="relative mt-0">
+<div class="sticky top-[108px] z-40 bg-background-light/95 dark:bg-background-dark/95 border-b border-slate-border py-2 px-4 flex justify-between items-center sticky-header">
+<h2 class="font-display font-semibold text-primary dark:text-white">August 2023</h2>
+<span class="font-mono text-xs text-slate-muted">5 Items</span>
+</div>
+<div class="grid grid-cols-3 md:grid-cols-7 gap-px bg-slate-border">
+<!-- Item 1 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Close up portrait of smiling woman" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8C62Ekk49L_J1wMAu7FJHlHnq9YoX5I3T46Fk2UmNf-L-dRG8g_2UnNGpJnJIWnj0u67suyQvYAoZCxMc8T20U67cn92yJsMpXLx71V9XsKjifE8eO_kGAM1X0CYgGTdAoyVgJs-WWVh8tGMk9XngdW1HQxPHE1_4rxkVWxtylwTg66LUZ3OSJOVbzbJwEwpsiFN4jzQnO_TX_ViLrkuIs4epDBwPrGA3EVQTqIuTXfp_wob1UJVNiXe6k2ykglQJb3OUR8cUi1uS"/>
+</div>
+<!-- Item 2 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Tropical beach with turquoise water and sand" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDc0hd4m1OqehgRj3At9Xwyi_LC3VVDefvO4ZqMBxkpNrhXZt5u-jPVM2m09xasU-WV6Bs4kNC3cFZzKYi8uC3ldCKrA7-J3Cw5fyLDL6nUZB_LvkY2iPl1jx6dvto4cNak5noOVDOjs3AJ37_owbImcAiNAj91hwHfq3g5Z0MPBob9XQ8CidM_MqQq-OFYjHm9c2duE8n_UgmfYNnwsboDNtMgIo0TzF2nZgY7yd0IKPt874sLR87io9o6RUL4DoRgQLdN3EO2b8L"/>
+</div>
+<!-- Item 3: File Preview Placeholder style -->
+<div class="relative aspect-square group overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer flex items-center justify-center flex-col gap-2">
+<div class="p-3 bg-white dark:bg-slate-700 rounded shadow-sm">
+<span class="material-symbols-outlined text-primary-accent text-3xl">picture_as_pdf</span>
+</div>
+<span class="font-mono text-[10px] text-slate-500 uppercase">Ticket.pdf</span>
+</div>
+<!-- Item 4 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Data charts and analytics dashboard on screen" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-zXzRiqxNeh60ANC9szJe9UGLFeN4k63-MbhiBSRmafa8PoEBqxhI4tW7_mbPjaEqAsZnYL6NW01O7wDkRGTDbAPopekrJF_17vTRJN_iyaBpjXt2ovvZAKHJ8aFtw8Kir35uceNuv4Mq3VFeeIW28A0MqmKxbd5N8IjzX8eIJm_6_JEJhcVsRYL5nP1iniXbEx9iVb4fMmLb6d1vZ4W35abZQeE3sB-0FD7jQDGBTk3zbr8wj39rL1dUp_52SrSMNKWR0zHxXrM7"/>
+</div>
+<!-- Item 5 -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Laptop computer on wooden desk work setup" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA30OGDuAs4VTLdj79PHw7jpfF_MLy5H7-lyuPESveNbmgEXHMNf90BZgP6YuG49cy-Z_-eLMb_rnHPSjlSjQ97tt8C3XQN9erRGFtglZyEi4VRvT4azq08VRNV1m95UmeNddHsluvUbLMhmYnQF2GlkCKAX0E4telCzpKkGy-P2Z9ItGssWmjpmDoVJGV2o-J6Ruu6VH3bPNYFXw8aMm0PimNyldB1eOa98rxH9FyDJ6UMrT40TsFbJUSLQ95iFU2uy-ioI5hYTiD"/>
+</div>
+</div>
+</div>
+<!-- Month Section: July 2023 -->
+<div class="relative mt-0">
+<div class="sticky top-[108px] z-40 bg-background-light/95 dark:bg-background-dark/95 border-b border-slate-border py-2 px-4 flex justify-between items-center sticky-header">
+<h2 class="font-display font-semibold text-primary dark:text-white">July 2023</h2>
+<span class="font-mono text-xs text-slate-muted">8 Items</span>
+</div>
+<div class="grid grid-cols-3 md:grid-cols-7 gap-px bg-slate-border">
+<!-- Loop for items -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Pancakes with syrup and berries breakfast" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBThn9ZG8FZcWyKQkthRYHtHUijNJ-eJZciQWXh4I_T6XET94myMGnvEI4pjjLQ0KNjQnUOVbo_Kfp5NYa-u7sq9Urps6ncUMde-msh5oyKXfNDcOkFwE_VJ7nPBpmBEZ2oTVcowFGbund5cdDgwQpt1q_i0vJOWdDiY0eDkAvtXY8UV3VoDGOxQmdCLfm4SIr4qCJvvmly0p-iruZ4KgiB1PgcBp0dRXD4qCOCVTriu17BpB2azcBqCpugJx9yzUznKQHO9KPsFe9M"/>
+</div>
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Code editor screen with syntax highlighting" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3MmOoOmHyishz21Cyv8GHfx3ouG_qLpT7rRxscllQYH0h_SlZ3qH3Np6u2XUr4sJPF3qSrUla31uDRxKIii-7EgsNYDtYSPNeaWhms3IEkvWAhbJGS5c9UhQyv7A1wvdFVosIf3FqleXMyFh6Tzn3_fsa6nIlfX57RXNO6R_h6zZFeMaMDU8RU5EBzufnw_rEAPY_OwAe92mQUYyi07r2ogXizqWlP2S8CfGQRUP9PBbk7b43qIxEaXip0Bu8-ynPKSvDnIlDTiGV"/>
+</div>
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Alpine lake with mountains reflection" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCy7HnmPc6hDBC1Ehlzafiak8tGdrDI6C38OIGGBL_dugsHVHRI0WYqfxZiuk2AZqS--2tFXLu88yoJY4b9zIfjc83UjQ4N9IPERGeEF_uCkhT0sG1XaKBmXwx_eRz9hBnvE5MuekSs4UAWqpGBgdPvtEvV-hGB_71uPar7kmszAE5zc8O9nwpoXE-GIcPf1F-B-hfiI4ivbxLOKDKwptmqljetXb8eCnYrSJnBHzeMZYKEbXCDkskYualMM0XXYvlvCrjwL8y9rt_V"/>
+</div>
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Team working together in modern office" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClth-b6bt1jDWaQxxmPv-czqIr2haA4LAmt9Ge8KhLWZWquqS6FD1Ee04wMHdJTsEFqbgC81PhSD69DnPnqc3DCehnWe_b9wj2xK8ALW6Ta0Y8Bw0Wr2-rCESfD8UhnbStp6AlimEoNf6BjW3f97zBKRzmSZ7HMWh65Eapgs2nULwqvtM2Jzi5gIbx7hkstkPUu88GyCC9vufqb3QrUzDwcmHsQzUjDdTqB1Fajw-secejQKgdnxnz5uRInA81Qp94vYDyAciFN-13"/>
+</div>
+<!-- Video Item -->
+<div class="relative aspect-square group overflow-hidden bg-gray-100 cursor-pointer">
+<img alt="Concert crowd with lights and stage" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8qrgde1aG2FATk-HfBX_I4b3tdsgfgW-m_Vbjh-ow4SBY_qP_lgzT95FppUNCTMha8iitJ0LqBV6TdsWpCU-oem46AgeharH8vps1S1odFBg8FuVGv-a7yYKLnUSYmkpzoxSzFKOCX9O5VQsvGH-x27wSagmTTPUnWd42Ho6ZG4cdhpnQOD1MrrUGV3yT-ZA8n_w7KJjAsv9f2mS-gJ2TAD9FKSvm_8-7x8SzD_8ZkYAsjlT-gyKPzS32YtPHXhikvmlsufoBIy3e"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors">
+<span class="material-symbols-outlined text-white drop-shadow-md text-3xl">play_circle</span>
+</div>
+<div class="absolute bottom-1 right-1 bg-black/60 rounded px-1 py-0.5">
+<span class="font-mono text-[10px] text-white">2:05</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Context aware from original components) -->
+<div class="fixed bottom-0 w-full bg-background-light dark:bg-background-dark border-t border-slate-border px-4 pb-3 pt-2 z-50">
+<div class="flex justify-between items-center max-w-7xl mx-auto">
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-muted hover:text-primary-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">calendar_today</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-muted hover:text-primary-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">chat_bubble_outline</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-primary-accent" href="#">
+<div class="bg-primary-accent/10 p-1 rounded-full">
+<span class="material-symbols-outlined text-2xl fill-current">folder_open</span>
+</div>
+</a>
+<a class="flex flex-1 flex-col items-center justify-end gap-1 text-slate-muted hover:text-primary-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">person_outline</span>
+</a>
+</div>
+</div>
+<!-- Padding for bottom nav -->
+<div class="h-20"></div>
+</body></html>

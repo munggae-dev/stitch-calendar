@@ -1,0 +1,224 @@
+Here is the updated Product Requirements Document for the "Smart Grid Messenger" design package.
+
+## Updated PRD
+
+# Smart Grid Messenger
+
+## Product Overview
+
+**The Pitch:** A temporal communication platform that organizes conversations by date rather than by topic or thread. By anchoring every message, file, and photo to a specific Event on a shared grid, users can effortlessly plan future events or relive past memories in context.
+
+**For:** Highly organized families, project teams, and couples who need context-rich communication tied to specific timelines.
+
+**Device:** Mobile (iOS/Android native feel)
+
+**Design Direction:** "Swiss Modern Utility." Hyper-functional, dense but breathable, relying on strong grid lines, monospaced data points, and distinct visual hierarchy. It feels like a high-end digital planner crossed with a chat app.
+
+**Inspired by:** *Notion Calendar* (density), *Linear Mobile* (typography/spacing), *Grid* by layout aesthetic.
+
+---
+
+## Screens
+
+- **01 Grid Hub:** Main monthly view showing heat-map style activity across days.
+- **02 Day Event Stream:** The feed of scheduled events accessed by tapping a specific date.
+- **03 Calendar Switcher:** Slide-over menu to toggle between different shared groups.
+- **04 Media Timeline:** Chronological scroll of all assets, grouped by month/year.
+- **05 Event Thread:** The focused chat and file stream inside a specific event.
+
+---
+
+## Key Flows
+
+**Flow: Discussing an Upcoming Trip**
+
+1.  User starts on **01 Grid Hub** -> Sees "Family" calendar active.
+2.  User taps **Next Saturday's Date** cell -> Opens **02 Day Event Stream**.
+3.  User types "Flight arrival at 10am" into the bottom bar -> App parses this and instantly creates an Event Card titled "Flight arrival" set for 10:00 AM.
+4.  User taps the new Event Card -> Opens **05 Event Thread**.
+5.  User uploads ticket PDF and types "Here are the passes" -> Message anchors specifically to this event.
+6.  User returns to **01 Grid Hub** -> That Saturday's cell now shows a "Event" indicator.
+
+---
+
+<details>
+<summary>Design System</summary>
+
+## Color Palette
+
+Cold, precise, and professional. We avoid warmth to maintain the "utility" feel.
+
+- **Primary:** `#0F172A` - Slate 900 (Main UI chrome, active states)
+- **Background:** `#F8FAFC` - Slate 50 (App background, paper feel)
+- **Surface:** `#FFFFFF` - White (Cards, calendar cells)
+- **Text:** `#334155` - Slate 700 (Primary copy)
+- **Muted:** `#94A3B8` - Slate 400 (Inactive dates, meta data)
+- **Accent:** `#0EA5E9` - Sky 500 (Interactive elements, "New Message" dots)
+- **Grid Lines:** `#E2E8F0` - Slate 200 (Crucial for the aesthetic)
+
+## Typography
+
+Mixing a geometric sans for UI with a monospaced font for data/dates to emphasize the "grid" logic.
+
+- **Headings:** *Space Grotesk*, 600, 20px (Tight tracking: -0.02em)
+- **Body:** *Inter*, 400, 15px (Clean, legible)
+- **Data/Dates:** *JetBrains Mono*, 500, 12px (Used for timestamps, dates, file sizes)
+- **Buttons:** *Inter*, 500, 14px (All caps, tracking: 0.05em)
+
+**Style notes:**
+- **Borders:** 1px solid `#E2E8F0` everywhere. No drop shadows.
+- **Radius:** 0px on internal grid cells, 12px on overlay cards/modals.
+- **Interaction:** Instant state changes, no bouncy physics. Snappy and rigid.
+
+## Design Tokens
+
+```css
+:root {
+  --color-primary: #0F172A;
+  --color-background: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-text: #334155;
+  --color-muted: #94A3B8;
+  --color-accent: #0EA5E9;
+  --border-subtle: 1px solid #E2E8F0;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --radius-card: 12px;
+  --radius-sm: 4px;
+}
+```
+
+</details>
+
+---
+
+<details>
+<summary>Screen Specifications</summary>
+
+### 01 Grid Hub
+
+**Purpose:** The default view. A high-density dashboard showing where events are happening.
+
+**Layout:**
+- **Top Bar:** 56px height. Left: Calendar Name (Dropdown chevron). Right: "Search" and "Media" icons.
+- **Month Nav:** 44px sticky bar. "September 2023" left aligned. Chevron arrows right aligned.
+- **Grid:** Fills remaining height. 7-column layout.
+
+**Key Elements:**
+- **Day Cell:** Aspect ratio 1:1.2. White background. 1px Slate-200 border.
+    - **Date Number:** Top-left, *JetBrains Mono*, 12px, Slate-400.
+    - **Activity Indicators:** Bottom-right corner cluster.
+        - **Msg Dot:** 6px circle, Sky-500 (Indicates unread messages inside an event).
+        - **Event Count:** Number (e.g., "3") in *JetBrains Mono* indicating total events for the day.
+    - **Event Label:** If a priority event exists, a 2px colored bar runs vertically on the left edge of the cell.
+- **Today Indicator:** Current date cell has a Sky-500 background. Text turns White.
+
+**States:**
+- **Empty Cell:** Just the date number.
+- **Future:** Fully opaque.
+- **Past:** 90% opacity.
+
+**Interactions:**
+- **Tap Cell:** Slide-up transition to **02 Day Event Stream**.
+- **Long Press Cell:** Quick Action menu (Add Event, Mark Read).
+
+---
+
+### 02 Day Event Stream
+
+**Purpose:** A feed of *Events* scheduled for this day. Not a chat room, but a timeline of plans.
+
+**Layout:**
+- **Header:** "Sat, Sep 23" centered. Left arrow "Back". Right "Settings".
+- **Event List:** Vertical scroll.
+- **Input Area:** Bottom fixed.
+
+**Key Elements:**
+- **Date Context:** Top of feed shows "Timeline: Sep 23, 2023" in *JetBrains Mono*.
+- **Event Cards (The "Bubbles"):**
+    - **Appearance:** White background, 1px Slate-200 border. Full width minus margins. Radius 4px.
+    - **Time Column:** Left side of card, strictly separated by a vertical line. Displays time (e.g., "13:00") in *JetBrains Mono*.
+    - **Content:** Title of event (*Space Grotesk*) + small preview of latest message/photo count.
+    - **Action:** Tapping card opens **05 Event Thread**.
+- **Input Bar (Natural Language):**
+    - **Purpose:** Quick event creation.
+    - **Behavior:** User types "Lunch with Team at 1pm".
+    - **Visual:** "Add event..." placeholder. When typing, "Send" icon becomes a "Plus" icon to signify creation.
+
+**States:**
+- **Empty:** "No events planned. Type below to create." (Centered, *Space Grotesk*)
+
+---
+
+### 03 Calendar Switcher
+
+**Purpose:** Toggle between contexts (Family, Work, etc.). Accessed via the Top Bar dropdown on Grid Hub.
+
+**Layout:** Slide-over drawer from bottom (height: auto).
+
+**Key Elements:**
+- **List Item:** 60px height.
+    - **Icon:** 24px square with 2-letter initial (e.g., "FA" for Family). Random pastel background colors.
+    - **Name:** *Space Grotesk*, 16px, Bold.
+    - **Status:** "3 unread" in *JetBrains Mono*, Sky-500.
+    - **Radio Selection:** Right aligned checkmark if active.
+- **"Create New" Button:** Bottom of list. Dashed border.
+
+**Interactions:**
+- **Tap Item:** Drawer closes, Grid Hub reloads with new calendar data immediately (no spinner, use optimistic UI).
+
+---
+
+### 04 Media Timeline
+
+**Purpose:** View all assets without navigating the calendar.
+
+**Layout:**
+- **Tabs:** "Photos", "Files", "Links". Segmented control style.
+- **Content:** Chronological masonry grid.
+
+**Key Elements:**
+- **Date Header:** Sticky section header "September 2023".
+- **Photo Grid:** 3-column grid. 1px gap between images.
+- **File List:** (If "Files" tab selected) Compact list view. Icon, Filename, Date (*JetBrains Mono*), Size.
+- **Event Link:** Tapping an asset deep-links to the parent **05 Event Thread**.
+
+---
+
+### 05 Event Thread
+
+**Purpose:** The detailed conversation and file sharing specific to one Event.
+
+**Layout:**
+- **Header:** Event Title (e.g., "Lunch with Team") and Time (e.g., "13:00").
+- **Chat Area:** Standard vertical scroll.
+- **Input Area:** Standard chat input (Text, Attachments).
+
+**Key Elements:**
+- **Message Bubbles:**
+    - **Self:** Slate-100 background, black text. Right aligned. Sharp corners (2px radius).
+    - **Other:** White background, Slate-700 text. Left aligned. 1px border Slate-200.
+    - **Timestamp:** Outside the bubble, *JetBrains Mono*, 10px, Slate-400.
+- **Media Attachments:** Not rounded. Sharp 1:1 or 4:3 rectangles.
+
+**Components:**
+- **Input Bar:** 50px height. White background. Top border only. Attachment icon (left), Input field (text), Send arrow (right).
+
+</details>
+
+---
+
+<details>
+<summary>Build Guide</summary>
+
+**Stack:** HTML + Tailwind CSS v3
+
+**Build Order:**
+1.  **01 Grid Hub:** This is the core differentiator. Establish the CSS Grid layout for the calendar (7 columns) and the logic for the "Event Indicators" inside the cells.
+2.  **02 Day Event Stream:** Build the "Natural Language" input bar visuals and the structured "Event Card" layout (Time split from Title).
+3.  **05 Event Thread:** Standard chat interface using the "Swiss Utility" tokens.
+4.  **03 Calendar Switcher:** Necessary for the multi-tenant architecture mock.
+5.  **04 Media Timeline:** Reuse grid components from Screen 01 but with image content.
+
+</details>

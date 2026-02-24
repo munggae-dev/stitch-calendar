@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Day Stream - Smart Grid Messenger</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F172A", // Slate 900 per PRD for main chrome
+                        "accent": "#0da2e7", // Sky 500 equivalent for interactive elements
+                        "background-light": "#F8FAFC", // Slate 50
+                        "background-dark": "#101c22",
+                        "surface": "#FFFFFF",
+                        "border-subtle": "#E2E8F0", // Slate 200
+                        "text-main": "#334155", // Slate 700
+                        "text-muted": "#94A3B8", // Slate 400
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "sharp": "2px",
+                        "card": "12px",
+                        "DEFAULT": "0.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar to match the clean aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #CBD5E1;
+            border-radius: 3px;
+        }
+        
+        /* Utility class for dense grid lines */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+                linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main font-body min-h-screen flex flex-col overflow-hidden antialiased">
+<!-- Top Navigation Bar -->
+<header class="h-14 bg-surface border-b border-border-subtle flex items-center justify-between px-4 sticky top-0 z-20 shrink-0">
+<button class="flex items-center justify-center size-10 text-primary hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="text-primary text-lg font-display font-bold tracking-tight text-center">
+            Sat, Sep 23
+        </h1>
+<button class="flex items-center justify-center size-10 text-primary hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined">tune</span>
+</button>
+</header>
+<!-- Main Chat Area -->
+<main class="flex-1 overflow-y-auto p-4 flex flex-col gap-6 pb-24 relative bg-background-light">
+<!-- Subtle Grid Background Overlay -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.4] bg-grid-pattern z-0"></div>
+<!-- Sticky Event Widget -->
+<div class="relative z-10 sticky top-0 -mt-2 mb-2">
+<div class="bg-surface border border-border-subtle rounded-card shadow-sm p-4 flex items-stretch gap-4">
+<!-- Status Indicator Bar -->
+<div class="w-1 bg-accent rounded-full shrink-0"></div>
+<div class="flex-1 flex flex-col justify-center min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-blue-50 text-accent text-[10px] font-mono font-medium px-1.5 py-0.5 rounded-sm uppercase tracking-wider">Confirmed</span>
+<span class="text-text-muted text-xs font-mono">10:00 AM - 01:00 PM</span>
+</div>
+<h3 class="text-primary font-display font-bold text-base leading-tight truncate">Flight UA405 to NYC</h3>
+<p class="text-text-muted text-sm truncate mt-0.5">Terminal 4, Gate B12 • JFK Airport</p>
+</div>
+<div class="size-12 shrink-0 bg-slate-100 rounded-lg flex items-center justify-center border border-slate-200">
+<span class="material-symbols-outlined text-primary">flight_takeoff</span>
+</div>
+</div>
+</div>
+<!-- Date Context Separator -->
+<div class="relative z-10 flex items-center justify-center my-2 opacity-80">
+<div class="h-px bg-border-subtle w-16"></div>
+<span class="mx-4 text-xs font-mono text-text-muted uppercase tracking-wider bg-background-light px-2 relative z-10">Timeline: Sep 23, 2023</span>
+<div class="h-px bg-border-subtle w-16"></div>
+</div>
+<!-- Message Stream -->
+<div class="relative z-10 flex flex-col gap-5">
+<!-- Incoming Message -->
+<div class="flex flex-col items-start max-w-[85%] group">
+<div class="flex items-end gap-2">
+<div class="bg-surface border border-border-subtle p-3 rounded-sharp shadow-sm text-sm leading-relaxed text-text-main">
+                        Did you download the tickets? I can't find them in the drive folder.
+                    </div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 ml-1">09:42 AM</span>
+</div>
+<!-- Outgoing Message -->
+<div class="flex flex-col items-end max-w-[85%] self-end group">
+<div class="flex items-end gap-2">
+<div class="bg-slate-100 p-3 rounded-sharp text-sm leading-relaxed text-primary font-medium">
+                        Yes, attaching them now. Just a sec.
+                    </div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 mr-1">09:45 AM</span>
+</div>
+<!-- Outgoing Media Attachment -->
+<div class="flex flex-col items-end max-w-[85%] self-end group">
+<div class="flex items-end gap-2">
+<div class="bg-slate-100 p-2 rounded-sharp border border-transparent hover:border-border-subtle transition-colors cursor-pointer">
+<div class="flex items-center gap-3 bg-white border border-border-subtle p-2 rounded-sharp min-w-[240px]">
+<div class="size-10 bg-red-50 flex items-center justify-center rounded-sharp shrink-0 border border-red-100">
+<span class="material-symbols-outlined text-red-500 text-xl">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-primary truncate font-display">Boarding_Pass_UA405.pdf</p>
+<p class="text-[10px] font-mono text-text-muted">2.4 MB • PDF Document</p>
+</div>
+<span class="material-symbols-outlined text-text-muted text-lg">download</span>
+</div>
+</div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 mr-1">09:46 AM</span>
+</div>
+<!-- Incoming Message with Image -->
+<div class="flex flex-col items-start max-w-[85%] group">
+<div class="flex flex-col gap-1">
+<div class="bg-surface border border-border-subtle p-1 rounded-sharp shadow-sm">
+<img alt="Airport Terminal" class="w-full max-w-[280px] aspect-[4/3] object-cover rounded-sharp" data-alt="Modern airport terminal interior with glass ceiling and travelers walking" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlStP9u7eeA3CGLpw7IlYVj60qVZUSk0nHAD_losPHzz5-pfhUsibWqJeidR7OXaB5YpYRElKjzPp32PsYyOT625utmbEhPU2l15YseG6DRvIvYqEmH2I4NVL0NHW2BqesTKk-84fRgc68_ywKAn0INVNine9y4rHcSr5PnuO3QZ0y2Xsw7ohBzXYq0QJ868jNf8xPVboB7iLOWC_Nvi4czpKnZab5mSc5ZnQFuldPMqyIzqwu4Jt5YteK3Jj5mev3jrPIfAiwEpwH"/>
+</div>
+<div class="bg-surface border border-border-subtle p-3 rounded-sharp shadow-sm text-sm leading-relaxed text-text-main mt-1">
+                        I'm already at the lounge. It's surprisingly empty today.
+                    </div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 ml-1">10:15 AM</span>
+</div>
+<!-- Outgoing Message -->
+<div class="flex flex-col items-end max-w-[85%] self-end group">
+<div class="flex items-end gap-2">
+<div class="bg-slate-100 p-3 rounded-sharp text-sm leading-relaxed text-primary font-medium">
+                        On my way. Uber says 15 mins.
+                    </div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 mr-1">10:18 AM</span>
+</div>
+<!-- Map Location Attachment -->
+<div class="flex flex-col items-start max-w-[85%] group">
+<div class="bg-surface border border-border-subtle p-1 rounded-sharp shadow-sm overflow-hidden w-full max-w-[280px]">
+<div class="relative w-full aspect-video">
+<img alt="Map Location" class="w-full h-full object-cover" data-alt="Map view showing streets and location marker in a city grid" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBppz4HC4dbPBGAX6inGENwclNij5K7nQaXjfZMmYJHugzTmH6AOlNrqkHn26gNuy6GtKtsyNABUsIxFVORrOFxUFn26warY_hiQBgezbhLn1uyywUwLdudMLjFsD1p6I27zUhTDQ8qswrkm-4Q1YjX4O_PR_YVEOKadYeTKMgDysU7lNeoNV2_zybHDA5TIjtnURtBxx613D-ZcDB_YjxBCm9qx02Rg-05SbtphF7UdF5dovR5w0TQJh3f6WmT3UFpiFqfzDWhrGK3"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="size-8 bg-accent/90 rounded-full flex items-center justify-center shadow-lg text-white">
+<span class="material-symbols-outlined text-lg">location_on</span>
+</div>
+</div>
+</div>
+<div class="p-2 bg-slate-50 border-t border-border-subtle">
+<p class="text-xs font-bold text-primary font-display">Current Location</p>
+<p class="text-[10px] font-mono text-text-muted">Near Van Wyck Expy</p>
+</div>
+</div>
+<span class="text-[10px] font-mono text-text-muted mt-1 ml-1">10:20 AM</span>
+</div>
+</div>
+</main>
+<!-- Fixed Input Area -->
+<footer class="bg-surface border-t border-border-subtle p-3 pb-6 shrink-0 w-full sticky bottom-0 z-30">
+<div class="max-w-screen-xl mx-auto flex items-end gap-3">
+<button class="flex items-center justify-center size-10 text-text-muted hover:text-primary hover:bg-slate-100 rounded-lg transition-colors shrink-0">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 relative">
+<textarea class="w-full bg-slate-50 border border-border-subtle rounded-sharp py-2.5 px-3 text-sm text-primary placeholder:text-text-muted focus:ring-1 focus:ring-accent focus:border-accent resize-none font-body" placeholder="Message for Sep 23..." rows="1" style="min-height: 42px;"></textarea>
+</div>
+<button class="flex items-center justify-center size-10 bg-accent text-white hover:bg-sky-600 rounded-lg transition-colors shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">arrow_upward</span>
+</button>
+</div>
+</footer>
+</body></html>

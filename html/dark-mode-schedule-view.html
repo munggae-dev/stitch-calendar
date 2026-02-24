@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dark Mode Schedule View</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Sora:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5b9b5d",
+                        "primary-glow": "#5b9b5d80", 
+                        "background-light": "#f6f7f6",
+                        "background-dark": "#161c17", // Deep charcoal/forest dark
+                        "surface-dark": "#1e2620", // Slightly lighter charcoal
+                        "bubble-incoming": "#263028",
+                        "bubble-outgoing": "#5b9b5d20",
+                    },
+                    fontFamily: {
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Public Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.5rem", "xl": "2rem", "2xl": "2.5rem", "full": "9999px"},
+                    boxShadow: {
+                        'neon': '0 0 10px theme("colors.primary-glow"), 0 0 20px theme("colors.primary-glow")',
+                        'neon-sm': '0 0 5px theme("colors.primary-glow")',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for clean look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* iOS Safe Area */
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 20px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-dark text-slate-100 font-body antialiased selection:bg-primary selection:text-white h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation / Header -->
+<header class="safe-top bg-background-dark/90 backdrop-blur-md sticky top-0 z-50 border-b border-surface-dark px-4 py-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-surface-dark" data-alt="Close up portrait of a young woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlSD2KBfbvFwvypEn2rcNtr09wF7aloAZgqw8pIkr0O15Q84Z9JiCb08o1V7lzcaf-ycZbMQttCDVh1pAQGwaFr-B4zlCIcobn77DNsLmWPmI1-Gh97T0gIYVxUtJh1Fw6bW9bInwO_jbfykEVjf-PBRrw5ACV1pt3EMwK0NCE2e5AgbEpJx6a68z3eD05NBjOh4p511Vz4YJ-0POF5UFfYQcnkHRR4A8P87DhQZS9zv2ULxmw6iHnv2et0NY9eW9XFht2j44W9XQ3"/>
+<div class="absolute bottom-0 right-0 w-3 h-3 bg-primary rounded-full border-2 border-background-dark shadow-neon-sm"></div>
+</div>
+<div>
+<h1 class="font-display font-bold text-lg leading-tight">October 24</h1>
+<p class="text-xs text-primary font-medium tracking-wide uppercase">Today</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-dark flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-dark flex items-center justify-center text-slate-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+</div>
+</div>
+<!-- Date Scrubber -->
+<div class="mt-4 flex justify-between items-center text-center gap-2 overflow-x-auto hide-scrollbar pb-1">
+<div class="flex flex-col items-center gap-1 min-w-[3rem] opacity-50">
+<span class="text-xs font-medium text-slate-400">Mon</span>
+<span class="text-sm font-bold">21</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[3rem] opacity-50">
+<span class="text-xs font-medium text-slate-400">Tue</span>
+<span class="text-sm font-bold">22</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[3rem] opacity-50">
+<span class="text-xs font-medium text-slate-400">Wed</span>
+<span class="text-sm font-bold">23</span>
+</div>
+<!-- Active Date -->
+<div class="flex flex-col items-center justify-center min-w-[3.5rem] bg-surface-dark rounded-2xl py-3 border border-primary shadow-neon-sm relative z-10">
+<span class="text-xs font-bold text-primary">Thu</span>
+<span class="text-lg font-display font-bold text-white">24</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[3rem] opacity-50">
+<span class="text-xs font-medium text-slate-400">Fri</span>
+<span class="text-sm font-bold">25</span>
+</div>
+<div class="flex flex-col items-center gap-1 min-w-[3rem] opacity-50">
+<span class="text-xs font-medium text-slate-400">Sat</span>
+<span class="text-sm font-bold">26</span>
+</div>
+</div>
+</header>
+<!-- Main Content: Timeline Feed -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 relative hide-scrollbar" id="chat-feed">
+<!-- Time Stamp -->
+<div class="flex justify-center">
+<span class="bg-surface-dark/50 px-3 py-1 rounded-full text-xs text-slate-400 font-medium backdrop-blur-sm">
+                09:00 AM
+            </span>
+</div>
+<!-- Incoming Event (Left) -->
+<div class="flex gap-3 items-end group">
+<img alt="Sender Avatar" class="w-8 h-8 rounded-full object-cover mb-1 border border-surface-dark" data-alt="Portrait of a smiling man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Rybh6sPOJUcoF-R5Qnr5uY5OiZS6hdPx5z-NzcbQ88T_qScuNIaDBXCElcF8avlkoXXRJEVlGKYAkQvIquye86KOANUmmEodJ-rY0sKeM3dfiiKEHtO8zeiIv4YH5sOKT8lBV3-fb0I7J5ohEcMZG2V2I0ZCV1LUKu-BTtvG_8IGw0IXRMhR1vjSvTXPQymu-myj_gLmmiQ7Mi0VMjSZ_Pv0wiXazROBderPB9iJDivt6Jd5jjbjCW2YR8veMsYgiYqpyT6fsjYt"/>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-400 ml-3">Team Design</span>
+<div class="bg-bubble-incoming p-4 rounded-2xl rounded-bl-sm border border-white/5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-display font-bold text-white">Sprint Review</h3>
+<span class="text-xs text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">10:00 AM</span>
+</div>
+<p class="text-sm text-slate-300 mb-3 leading-relaxed">Let's review the final prototypes for the new dashboard. Don't forget the user feedback notes.</p>
+<div class="flex items-center gap-2 text-xs text-slate-400 mb-3">
+<span class="material-symbols-outlined text-[16px] text-primary">location_on</span>
+                        Meeting Room 304
+                    </div>
+<!-- Attendees -->
+<div class="flex -space-x-2 overflow-hidden py-1">
+<img alt="Attendee" class="inline-block h-6 w-6 rounded-full ring-2 ring-bubble-incoming" data-alt="Small avatar of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQqGl_coPPM9L_04jyXqHQcrKK95nUkzqhV-TSw1SImmzRT1Z6Kj5fsArPITXkP5dITsQO1PKkNijBuWI1v0z9glQmGR4KdyXv3N0YIkhPBF9BJub9vAHrOf1EmRN6dFuZQDLMNiYIbDDR4FPu-eWTIAlBTwHgc0oXc5NGIGuWm4B5J_AzLa9DE-xGQNzFU3ZLD_VBz8lyYHokiYwJPbA3jFuqAZxzBeaUD2dtmbFtWpQmQri6Iw_PFo6g6lGyW7HqOWqcUBBLRi3i"/>
+<img alt="Attendee" class="inline-block h-6 w-6 rounded-full ring-2 ring-bubble-incoming" data-alt="Small avatar of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGiLkBFu9YP5yiHCjNcliym28vLuqDFy-9R6cJ18jRN2iIn7PL2jEVELNrBCwHPYJ7K6KMEBqcEa9ebroWAxaESofFpmzJ3rViy-XJkcZ4giddVe_tUBRVV4oYZYRlZLktPHj3AnzxOMFQ-3FX_cp2UyP6Q_ab63mken7PkWre5AhaLXjX0MVv70I_vevyqDYRhKAxTpDQL4SjSjtKie3oo49bpVVEu_zve3Of-1gDJ7SBBM-7JeIXlgWFb4H3hwUzpALMsCUZSn56"/>
+<div class="h-6 w-6 rounded-full ring-2 ring-bubble-incoming bg-surface-dark flex items-center justify-center text-[10px] text-slate-400 font-bold">+3</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Time Stamp -->
+<div class="flex justify-center">
+<span class="bg-surface-dark/50 px-3 py-1 rounded-full text-xs text-slate-400 font-medium backdrop-blur-sm">
+                12:30 PM
+            </span>
+</div>
+<!-- Outgoing Event (Right - User's own event) -->
+<div class="flex flex-row-reverse gap-3 items-end group">
+<div class="flex flex-col gap-1 items-end max-w-[85%]">
+<span class="text-xs text-slate-400 mr-3">You</span>
+<div class="bg-bubble-outgoing p-3 rounded-2xl rounded-br-sm border border-primary/30 shadow-[0_4px_20px_-10px_rgba(91,155,93,0.3)]">
+<div class="relative rounded-xl overflow-hidden mb-3 aspect-video">
+<img alt="Lunch place" class="w-full h-full object-cover" data-alt="Overhead view of a healthy salad bowl and juice" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1bGZcwlFOYCN7sQ6E0RH9Mf3Gj_Ae7Q9MndGruDWyD2XqA6x15PC_w7AyCNrE17gtOSqstM6uG4OY1-NZDVLcshTX-zqQECOZSxC9NJ9zhKerLfbg_uV8dPBZpFgkNgM_pLXDdVo-_eV_c-xC6nBFR1rBAJTE_9F8tKrCpaUCItcHAr8R0_vBwJjhkuLAW1hxIfMi6S-sELsK-VZmrGLxi_T-QV5ip5JPp3ibB18d6_7MFzVI570fd37Cc6AyZbk_1yQo6-IXcCw8"/>
+<div class="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-xs font-medium text-white flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">restaurant</span>
+                            Lunch
+                        </div>
+</div>
+<div class="flex justify-between items-center">
+<h3 class="font-display font-bold text-white text-lg">Lunch with Sarah</h3>
+<span class="text-sm font-medium text-primary">12:30 PM</span>
+</div>
+<p class="text-sm text-slate-300 mt-1">Green Garden Cafe • 5th Ave</p>
+</div>
+</div>
+</div>
+<!-- Incoming Event (Left) -->
+<div class="flex gap-3 items-end group">
+<img alt="Sender Avatar" class="w-8 h-8 rounded-full object-cover mb-1 border border-surface-dark" data-alt="Portrait of a man with a beard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7oEN_fPu2q_dSQpztOuNmMC-TQcbjm8eMFn1hWswXJo-WBTGaYBp9FEZWyw96aagakM7IoeQ_P_fDFK1Mk2SzYnouRoXxRIGFSSw9mFuON1ktVI0RZ3wFvXVDPhoKbeYOUMNk-QLQsEdHhPab33odHC06k0qmVjE6Gjz1vDrXqhaRxnh743IpUUoxMtxQ2YJRk6_F8KvZiwjt0SdT4La7nlh1EaWKHR-s3DxEXgDzvVGKwzJhPkJml7yNLGdmKSa9Mtsj6DfJa0o_"/>
+<div class="flex flex-col gap-1 max-w-[85%]">
+<span class="text-xs text-slate-400 ml-3">Alex from Engineering</span>
+<div class="bg-bubble-incoming p-4 rounded-2xl rounded-bl-sm border border-white/5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-dark flex items-center justify-center shrink-0 border border-white/10">
+<span class="material-symbols-outlined text-primary">code</span>
+</div>
+<div>
+<h3 class="font-display font-bold text-white text-base">Project Sync</h3>
+<p class="text-xs text-slate-400">Online • Google Meet</p>
+</div>
+<div class="ml-auto">
+<span class="text-xs font-bold text-white bg-surface-dark border border-white/10 px-2 py-1 rounded-md">02:00 PM</span>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-white/5 flex gap-2">
+<button class="flex-1 bg-primary/20 hover:bg-primary/30 text-primary text-xs font-bold py-2 rounded-lg transition-colors">Accept</button>
+<button class="flex-1 bg-surface-dark hover:bg-surface-dark/80 text-slate-400 text-xs font-bold py-2 rounded-lg transition-colors">Decline</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Space for bottom bar -->
+<div class="h-24"></div>
+</main>
+<!-- Floating Action Button -->
+<button class="absolute bottom-24 right-4 z-40 w-14 h-14 bg-primary text-white rounded-full shadow-neon flex items-center justify-center hover:scale-105 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined text-[28px] group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+<!-- Chat Input Area (Visual Cue) -->
+<div class="fixed bottom-[4.5rem] left-0 right-0 px-4 z-30 pointer-events-none">
+<div class="bg-background-dark/80 backdrop-blur-xl border-t border-surface-dark/50 p-2 flex items-center gap-3 rounded-t-2xl pointer-events-auto">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 bg-surface-dark h-10 rounded-full flex items-center px-4 text-slate-500 text-sm border border-white/5">
+                Type to add event...
+            </div>
+<button class="p-2 text-primary hover:text-white transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full bg-surface-dark/95 backdrop-blur-lg border-t border-white/5 z-50 safe-bottom">
+<div class="flex justify-around items-center h-16 px-2">
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center w-full gap-1 group" href="#">
+<div class="text-primary relative p-1">
+<span class="material-symbols-outlined text-[26px] drop-shadow-[0_0_8px_rgba(91,155,93,0.6)]">chat_bubble</span>
+<span class="absolute top-1 right-0 w-2 h-2 bg-primary rounded-full border border-surface-dark"></span>
+</div>
+<span class="text-[10px] font-medium text-primary">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full gap-1 group text-slate-500 hover:text-slate-300 transition-colors" href="#">
+<div class="p-1">
+<span class="material-symbols-outlined text-[26px]">calendar_month</span>
+</div>
+<span class="text-[10px] font-medium">Month</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full gap-1 group text-slate-500 hover:text-slate-300 transition-colors" href="#">
+<div class="p-1">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+<span class="text-[10px] font-medium">Teams</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full gap-1 group text-slate-500 hover:text-slate-300 transition-colors" href="#">
+<div class="p-1">
+<span class="material-symbols-outlined text-[26px]">settings</span>
+</div>
+<span class="text-[10px] font-medium">Settings</span>
+</a>
+</div>
+</nav>
+</body></html>

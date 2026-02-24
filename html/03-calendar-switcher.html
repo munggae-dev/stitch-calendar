@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Grid Messenger - Calendar Switcher</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1E293B',
+                            900: '#0F172A',
+                        },
+                        sky: {
+                            500: '#0EA5E9',
+                        },
+                        "primary": "#0F172A", 
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "4px",
+                        "lg": "8px",
+                        "xl": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit to match the clean aesthetic */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E2E8F0;
+            border-radius: 2px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #CBD5E1;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-slate-700 font-body antialiased overflow-hidden h-screen w-full relative">
+<!-- Blurred Background Context (Simulating the underlying Grid Hub) -->
+<div aria-hidden="true" class="absolute inset-0 z-0 flex flex-col opacity-30 pointer-events-none filter blur-[2px]">
+<!-- Mock Header -->
+<div class="h-14 border-b border-slate-200 bg-white flex items-center justify-between px-4">
+<div class="w-24 h-6 bg-slate-200 rounded"></div>
+<div class="flex gap-2">
+<div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+<div class="w-8 h-8 bg-slate-200 rounded-full"></div>
+</div>
+</div>
+<!-- Mock Grid -->
+<div class="flex-1 grid grid-cols-7 grid-rows-6">
+<!-- Generating mock cells -->
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full bg-slate-100"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-r border-b border-slate-200 h-full"></div>
+<div class="border-b border-slate-200 h-full"></div>
+<!-- More mock rows for visual texture -->
+<div class="col-span-7 h-full border-b border-slate-200 bg-slate-50"></div>
+<div class="col-span-7 h-full border-b border-slate-200"></div>
+<div class="col-span-7 h-full border-b border-slate-200"></div>
+<div class="col-span-7 h-full border-b border-slate-200"></div>
+</div>
+</div>
+<!-- Overlay / Backdrop -->
+<div class="absolute inset-0 bg-slate-900/20 z-10 backdrop-blur-[1px] transition-opacity duration-300"></div>
+<!-- Calendar Switcher Sheet -->
+<div class="absolute inset-x-0 bottom-0 z-20 flex flex-col justify-end">
+<!-- Sheet Container -->
+<div class="w-full max-w-md mx-auto bg-white rounded-t-xl shadow-[0_-4px_24px_rgba(0,0,0,0.06)] transform transition-transform duration-300 ease-out translate-y-0">
+<!-- Drag Handle Area -->
+<div class="h-6 w-full flex items-center justify-center pt-3 pb-1 cursor-grab active:cursor-grabbing">
+<div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+</div>
+<!-- Header -->
+<div class="px-6 pb-4 pt-2 border-b border-slate-100">
+<h2 class="font-display font-bold text-xl text-slate-900 tracking-tight leading-tight">Switch Context</h2>
+</div>
+<!-- List Content -->
+<div class="flex flex-col pt-2 pb-6 px-4">
+<!-- Item 1: Family (Active) -->
+<button class="group flex items-center justify-between w-full h-[60px] px-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<!-- Initial Icon -->
+<div class="w-10 h-10 flex items-center justify-center rounded bg-[#DBEAFE] text-[#1E40AF] shrink-0">
+<span class="font-display font-bold text-sm tracking-tight">FA</span>
+</div>
+<div class="flex flex-col items-start text-left">
+<span class="font-display font-bold text-slate-900 text-[16px] leading-tight group-hover:text-primary transition-colors">Family</span>
+<span class="font-mono text-[12px] font-medium text-sky-500 leading-tight mt-0.5">3 unread</span>
+</div>
+</div>
+<!-- Active Indicator -->
+<div class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-900 text-white shadow-sm">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</button>
+<!-- Divider -->
+<div class="h-px w-full bg-slate-100 my-1 mx-3"></div>
+<!-- Item 2: Work -->
+<button class="group flex items-center justify-between w-full h-[60px] px-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<!-- Initial Icon -->
+<div class="w-10 h-10 flex items-center justify-center rounded bg-[#DCFCE7] text-[#166534] shrink-0">
+<span class="font-display font-bold text-sm tracking-tight">WO</span>
+</div>
+<div class="flex flex-col items-start text-left">
+<span class="font-display font-bold text-slate-900 text-[16px] leading-tight group-hover:text-primary transition-colors">Work Project A</span>
+<span class="font-mono text-[12px] font-medium text-slate-400 leading-tight mt-0.5">Up to date</span>
+</div>
+</div>
+<!-- Inactive Space -->
+<div class="w-6 h-6"></div>
+</button>
+<!-- Divider -->
+<div class="h-px w-full bg-slate-100 my-1 mx-3"></div>
+<!-- Item 3: Book Club -->
+<button class="group flex items-center justify-between w-full h-[60px] px-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<!-- Initial Icon -->
+<div class="w-10 h-10 flex items-center justify-center rounded bg-[#FAE8FF] text-[#86198F] shrink-0">
+<span class="font-display font-bold text-sm tracking-tight">BO</span>
+</div>
+<div class="flex flex-col items-start text-left">
+<span class="font-display font-bold text-slate-900 text-[16px] leading-tight group-hover:text-primary transition-colors">Book Club</span>
+<span class="font-mono text-[12px] font-medium text-sky-500 leading-tight mt-0.5">1 unread</span>
+</div>
+</div>
+<!-- Inactive Space -->
+<div class="w-6 h-6"></div>
+</button>
+<!-- Item 4: Soccer Team -->
+<button class="group flex items-center justify-between w-full h-[60px] px-3 rounded-lg hover:bg-slate-50 transition-colors">
+<div class="flex items-center gap-4">
+<!-- Initial Icon -->
+<div class="w-10 h-10 flex items-center justify-center rounded bg-[#FFEDD5] text-[#9A3412] shrink-0">
+<span class="font-display font-bold text-sm tracking-tight">SO</span>
+</div>
+<div class="flex flex-col items-start text-left">
+<span class="font-display font-bold text-slate-900 text-[16px] leading-tight group-hover:text-primary transition-colors">Soccer Team</span>
+<span class="font-mono text-[12px] font-medium text-slate-400 leading-tight mt-0.5">Up to date</span>
+</div>
+</div>
+<!-- Inactive Space -->
+<div class="w-6 h-6"></div>
+</button>
+<div class="h-4"></div>
+<!-- Create New Button -->
+<button class="flex items-center justify-center w-full h-[52px] border border-dashed border-slate-300 rounded-lg hover:bg-slate-50 hover:border-slate-400 transition-all text-slate-600 hover:text-slate-900">
+<span class="material-symbols-outlined mr-2 text-[20px]">add</span>
+<span class="font-display font-medium text-[14px] uppercase tracking-wide">Create New Grid</span>
+</button>
+</div>
+<!-- Bottom Safe Area (for mobile home bar) -->
+<div class="h-6 w-full"></div>
+</div>
+</div>
+</body></html>

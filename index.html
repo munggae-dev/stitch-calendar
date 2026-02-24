@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stitch Calendar Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f12;
+            --surface: #1a1a1f;
+            --border: #2a2a32;
+            --text: #e8e8ec;
+            --muted: #8888a0;
+            --accent: #6c9eff;
+            --accent-hover: #8bb3ff;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0 0 0.25rem 0;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.25rem;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .card a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+        .card-thumb {
+            aspect-ratio: 390 / 884;
+            background: var(--border);
+            overflow: hidden;
+        }
+        .card-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .card-thumb.placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 1rem;
+        }
+        .card-info {
+            padding: 0.875rem 1rem;
+        }
+        .card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 0 0 0.25rem 0;
+            line-height: 1.3;
+        }
+        .card-meta {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+        .card-actions {
+            padding: 0 1rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.8rem;
+            font-family: inherit;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        .btn-secondary {
+            background: var(--border);
+            color: var(--text);
+        }
+        .btn-secondary:hover {
+            background: #35354a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Stitch Calendar Hub</h1>
+    <p class="subtitle">프로젝트 10570044809148648856 · 화면 미리보기</p>
+
+    <div class="grid">
+        <article class="card">
+            <a href="html/light-mode-calendar-hub.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/light-mode-calendar-hub.png" alt="Light Mode Calendar Hub" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Light Mode Calendar Hub</h2>
+                    <p class="card-meta">780×2000 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/light-mode-calendar-hub.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/dark-mode-schedule-view.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/dark-mode-schedule-view.png" alt="Dark Mode Schedule View" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Dark Mode Schedule View</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/dark-mode-schedule-view.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/primary-theme-composer.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/primary-theme-composer.png" alt="Primary Theme Composer" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">Primary Theme Composer</h2>
+                    <p class="card-meta">780×2130 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/primary-theme-composer.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/01-grid-hub-f271.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/01-grid-hub-f271.png" alt="01 Grid Hub" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">01 Grid Hub</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/01-grid-hub-f271.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/01-grid-hub-5411.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/01-grid-hub-5411.png" alt="01 Grid Hub" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">01 Grid Hub</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/01-grid-hub-5411.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/smart-grid-messenger-prd.html" target="_blank" rel="noopener">
+                <div class="card-thumb placeholder">PRD<br>스크린샷 없음</div>
+                <div class="card-info">
+                    <h2 class="card-title">Smart Grid Messenger - PRD</h2>
+                    <p class="card-meta">500×500 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/smart-grid-messenger-prd.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/01-grid-hub-e794.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/01-grid-hub-e794.png" alt="01 Grid Hub" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">01 Grid Hub</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/01-grid-hub-e794.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/02-day-stream.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/02-day-stream.png" alt="02 Day Stream" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">02 Day Stream</h2>
+                    <p class="card-meta">780×2792 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/02-day-stream.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/03-calendar-switcher.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/03-calendar-switcher.png" alt="03 Calendar Switcher" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">03 Calendar Switcher</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/03-calendar-switcher.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/04-media-timeline.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/04-media-timeline.png" alt="04 Media Timeline" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">04 Media Timeline</h2>
+                    <p class="card-meta">780×2442 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/04-media-timeline.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <a href="html/05-event-composer.html" target="_blank" rel="noopener">
+                <div class="card-thumb">
+                    <img src="images/05-event-composer.png" alt="05 Event Composer" loading="lazy">
+                </div>
+                <div class="card-info">
+                    <h2 class="card-title">05 Event Composer</h2>
+                    <p class="card-meta">780×1768 · MOBILE</p>
+                </div>
+            </a>
+            <div class="card-actions">
+                <a href="html/05-event-composer.html" target="_blank" class="btn btn-primary">열기</a>
+            </div>
+        </article>
+    </div>
+</body>
+</html>

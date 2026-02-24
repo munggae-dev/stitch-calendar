@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Event Composer - Smart Grid Messenger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0EA5E9", // Sky 500 from design system
+                        "slate-900": "#0F172A",
+                        "slate-700": "#334155",
+                        "slate-400": "#94A3B8",
+                        "slate-200": "#E2E8F0",
+                        "slate-50": "#F8FAFC",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                    },
+                    fontFamily: {
+                        "heading": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {
+                        "card": "12px",
+                        "sm": "4px",
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities for the Swiss Utility Look */
+        .grid-input-group {
+            @apply border border-slate-200 bg-white;
+        }
+        .grid-input-label {
+            @apply font-mono text-[11px] uppercase tracking-wider text-slate-400 mb-1 block;
+        }
+        .grid-input {
+            @apply w-full border-0 p-0 text-slate-900 placeholder:text-slate-300 focus:ring-0 text-[15px] font-body bg-transparent;
+        }
+        /* Hide scrollbar for clean look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-slate-500/20 backdrop-blur-sm min-h-screen flex items-center justify-center p-4 font-body text-slate-700 antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Modal Container -->
+<div class="relative w-full max-w-md bg-white rounded-card shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<!-- Header Strip -->
+<div class="h-1.5 w-full bg-primary"></div>
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-6 py-5 border-b border-slate-200">
+<div>
+<h2 class="font-heading text-xl font-bold text-slate-900 tracking-tight leading-none">New Event</h2>
+<div class="flex items-center gap-1.5 mt-1.5">
+<span class="material-symbols-outlined text-[14px] text-primary">calendar_today</span>
+<p class="font-mono text-xs text-primary font-medium">SAT, SEP 23, 2023</p>
+</div>
+</div>
+<button class="group p-2 -mr-2 rounded-full hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-slate-900 transition-colors">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="max-h-[70vh] overflow-y-auto no-scrollbar">
+<!-- Main Input Grid -->
+<div class="flex flex-col border-b border-slate-200">
+<!-- Title Field -->
+<div class="p-6 border-b border-slate-200 hover:bg-slate-50 transition-colors group focus-within:bg-slate-50">
+<label class="grid-input-label">Event Title</label>
+<input autofocus="" class="w-full border-0 p-0 text-lg font-heading font-semibold text-slate-900 placeholder:text-slate-300 focus:ring-0 bg-transparent leading-tight" placeholder="Flight UA405 or Team Lunch" type="text"/>
+</div>
+<!-- Time Row -->
+<div class="flex divide-x divide-slate-200 border-b border-slate-200 h-20">
+<div class="flex-1 p-4 hover:bg-slate-50 transition-colors focus-within:bg-slate-50">
+<label class="grid-input-label">Start Time</label>
+<input class="grid-input font-mono text-base" type="time" value="10:00"/>
+</div>
+<div class="flex-1 p-4 hover:bg-slate-50 transition-colors focus-within:bg-slate-50">
+<label class="grid-input-label">End Time</label>
+<input class="grid-input font-mono text-base" type="time" value="11:30"/>
+</div>
+</div>
+<!-- Location Field -->
+<div class="flex items-start p-4 border-b border-slate-200 hover:bg-slate-50 transition-colors focus-within:bg-slate-50">
+<div class="flex-1">
+<label class="grid-input-label">Location</label>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-[18px]">location_on</span>
+<input class="grid-input" placeholder="Add location or link" type="text"/>
+</div>
+</div>
+</div>
+<!-- Attendees (Visual Placeholder) -->
+<div class="flex items-center justify-between p-4 border-b border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer">
+<div class="flex-1">
+<label class="grid-input-label">Attendees</label>
+<div class="flex -space-x-2 mt-1">
+<img alt="Portrait of a woman" class="w-7 h-7 rounded-full border-2 border-white object-cover" data-alt="Close up portrait of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANdTPn5tsoo8A_78RR1uqK_yf3QChk-lmU6oC9c5Fmnl4utJQxPf48SYVvFTIAleDgVs5aVMzux8qzJybq6x-Dn5zRxrzWlMvWZLVr3w_O4UJ8LEjER2nnthT5ke15PosNltrusyeZZIB-FQiWhfcEciEQ7Ubd-zMXTN7oiG8qtTAnTynZWtstQeyV9FV1V86TWQv8vNyDGWNHur8GKrn8ofXFwMTjRM8GGOtjRQU5Ov7jRNrNw6zzWBaGsShJ7hv3kCaXfU8NZxA3"/>
+<img alt="Portrait of a man" class="w-7 h-7 rounded-full border-2 border-white object-cover" data-alt="Close up portrait of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpoRiVIFwuYAWrVOEEhmeg0ZCffGGnw2IJEFrVlSUNSfalb4elpm2p-t-fVtThlY2VOxaBN4NWfNN-mWaxw5dlZKiGgVxQ08-Kid13vAEmLucnjfdi4jaIwI6ckxv2PzbWiN5k7yWjYGbFyM1xjh2-95CWsfSkyat4laFgEVVQhwqgULe0XUCEIt8oD5qzgHKRCSbWwNAq0ujut_xoeuTvVCrN0RqOvDCyaPcLhuhQCLT9iCeq6A7-c0IzWOk5RTBii9seoiEb8nDK"/>
+<div class="w-7 h-7 rounded-full border-2 border-white bg-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500 font-mono">+2</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[20px]">chevron_right</span>
+</div>
+<!-- Description Area -->
+<div class="p-4 h-32 hover:bg-slate-50 transition-colors focus-within:bg-slate-50">
+<label class="grid-input-label">Notes</label>
+<textarea class="w-full h-full border-0 p-0 text-slate-700 placeholder:text-slate-300 focus:ring-0 text-[15px] font-body bg-transparent resize-none leading-relaxed" placeholder="Add details, gate numbers, or agenda items..."></textarea>
+</div>
+</div>
+<!-- Settings Toggles -->
+<div class="bg-slate-50/50 p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900">Pin to Stream</span>
+<span class="text-xs text-slate-500">Keep at the top of chat</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-slate-900">Set Reminder</span>
+<span class="text-xs text-slate-500">Alert 15m before</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="p-4 border-t border-slate-200 bg-white flex gap-3">
+<button class="flex-1 py-3 px-4 rounded-sm border border-slate-200 text-slate-600 font-medium text-sm uppercase tracking-wider hover:bg-slate-50 hover:text-slate-900 transition-colors font-body focus:outline-none focus:ring-2 focus:ring-slate-200">
+                Cancel
+            </button>
+<button class="flex-1 py-3 px-4 rounded-sm bg-primary text-white font-bold text-sm uppercase tracking-wider hover:bg-sky-600 shadow-sm transition-all font-body focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                Save Event
+            </button>
+</div>
+</div>
+</body></html>
